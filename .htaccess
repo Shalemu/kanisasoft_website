@@ -1,0 +1,14 @@
+# public_html is a clone of this repo (main branch). The website itself is the
+# static build in out/ (made by `npm run build` and committed). These rules
+# serve every request from out/, so visitors never see the source files or .git.
+
+DirectoryIndex index.html
+RewriteEngine On
+
+# /about -> /about/  (pages are folders: out/about/index.html)
+RewriteCond %{DOCUMENT_ROOT}/out/$1 -d
+RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+
+# Serve everything from out/
+RewriteCond %{REQUEST_URI} !^/out/
+RewriteRule ^(.*)$ /out/$1 [L]

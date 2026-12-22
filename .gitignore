@@ -11,7 +11,7 @@
 
 # next.js
 /.next/
-/out/
+# out/ IS committed: the server (public_html) serves it via .htaccess
 
 # production
 /build
