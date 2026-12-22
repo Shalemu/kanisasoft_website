@@ -1,7 +1,8 @@
 export const METADATA = {
-    title: "Kriscommerce",
-    bTitle: " | Electon Design",
-    keywords: "kriscommerce",
-    description: "Electon Design",
-    author: "Kris Kurniawan",
+    title: "KanisaSoft",
+    bTitle: " — Kanisa Lako, Kidijitali",
+    keywords: "KanisaSoft, mfumo wa kanisa, church management, washirika, zaka, sadaka, SMS, Tanzania",
+    description:
+        "KanisaSoft husaidia makanisa kusimamia washirika, zaka, sadaka na mawasiliano kwa njia ya kisasa.",
+    author: "KanisaSoft Limited",
 }
