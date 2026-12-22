@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+/* Smooth scrolling for /#pricing etc., with room for the two sticky header bars */
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 8rem; }
+
+/* ---------- Hero slider animations ---------- */
+@keyframes hero-reveal-up {
+  from { transform: translateY(115%) rotate(4deg); }
+  to   { transform: translateY(0) rotate(0); }
+}
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes hero-clip-reveal {
+  from { clip-path: inset(0 100% 0 0 round 2rem); }
+  to   { clip-path: inset(0 0 0 0 round 2rem); }
+}
+@keyframes hero-kenburns {
+  from { transform: scale(1.18); }
+  to   { transform: scale(1.02); }
+}
+@keyframes hero-pop-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.85); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes hero-shine {
+  from { background-position: 200% center; }
+  to   { background-position: -200% center; }
+}
+@keyframes hero-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(60px, -40px) scale(1.1); }
+  66%      { transform: translate(-40px, 30px) scale(0.95); }
+}
+@keyframes blob-morph {
+  0%, 100% { border-radius: 62% 38% 54% 46% / 52% 44% 56% 48%; }
+  33%      { border-radius: 44% 56% 40% 60% / 58% 40% 60% 42%; }
+  66%      { border-radius: 54% 46% 62% 38% / 42% 58% 44% 56%; }
+}
+.blob {
+  border-radius: 62% 38% 54% 46% / 52% 44% 56% 48%;
+  animation: blob-morph 8s ease-in-out infinite;
+}
+@keyframes hero-grow-y {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+.hero-grow-y { transform-origin: bottom; animation: hero-grow-y 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hero-draw {
+  from { stroke-dashoffset: 600; }
+  to   { stroke-dashoffset: 0; }
+}
+.hero-draw { stroke-dasharray: 600; animation: hero-draw 1.8s ease-out both; }
+@keyframes hero-spin {
+  to { transform: rotate(360deg); }
+}
+
+.hero-reveal-up  { animation: hero-reveal-up 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-fade-up    { animation: hero-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-clip-reveal{ animation: hero-clip-reveal 1.3s cubic-bezier(0.77, 0, 0.18, 1) both; }
+.hero-kenburns   { animation: hero-kenburns 8s ease-out both; }
+.hero-pop-in     { animation: hero-pop-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.hero-float      { animation: hero-float 5s ease-in-out infinite; }
+.hero-drift      { animation: hero-drift 18s ease-in-out infinite; }
+.hero-spin       { animation: hero-spin 30s linear infinite; }
+.hero-shine {
+  background-image: linear-gradient(110deg, #f0ce32 0%, #f0ce32 35%, #fff7cc 50%, #f0ce32 65%, #f0ce32 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-shine 6s linear infinite;
+}
+/* Brand highlighter: slate text with a yellow marker underline (readable on white) */
+.brand-mark {
+  background-image: linear-gradient(transparent 62%, rgba(240, 206, 50, 0.9) 62%);
+  padding: 0 0.08em;
+}
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 30% 50%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 30% 50%, black 20%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="hero-"] { animation: none !important; }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
