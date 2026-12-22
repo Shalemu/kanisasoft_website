@@ -1,0 +1,7 @@
+# Apache settings for the static site (copied into out/ on build)
+
+# Never serve the git repository that lives in public_html
+RedirectMatch 404 /\.git
+
+# Use the site's own 404 page
+ErrorDocument 404 /404.html
